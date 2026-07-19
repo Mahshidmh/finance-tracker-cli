@@ -1,48 +1,32 @@
-from repositories.memory_transaction_repository import MemoryTransactionRepository
-from models import Transaction , TransactionType
+from utils.input_helpers import get_category, get_positive_float, get_positive_int, get_transaction_type
+from utils.exceptions import TransactionNotFoundError
+from repositories.postgres_transaction_repository import PostgresTransactionRepository
 from services import FinanceService
-from repositories.transaction_repository import TransactionRepository
-1
-repository = MemoryTransactionRepository()
+from models import Transaction
+
+repository = PostgresTransactionRepository()
 service = FinanceService(repository)
 
-def create_transaction_from_input():
-    while True:
-        try:
-            amount = float(input("Enter amount: "))
-            if amount <= 0:
-                print("Amount must be greater than zero.")
-            else:
-                break
-        except ValueError:
-            print("Invalid amount. Please enter a valid number.")
+def create_transaction_from_input(transaction_id=None):
 
-    
-    while True:
-        category = input("Enter category: ")
-        if not category.strip():
-            print("Category cannot be empty.")
-        else:
-            break
-    while True:
-        transaction_type = input("Enter type(income/expense): ").lower()
-        try:
-            transaction_type = TransactionType(transaction_type)
-            break
-        except ValueError:
-            print("Type must be income or expense only!")
+    amount = get_positive_float("Enter amount: ")
+    category = get_category("Enter category: ")
+    transaction_type = get_transaction_type("Enter type (income/expense): ")
 
     return Transaction(
-    amount ,
-    category ,
-    transaction_type
-    )
+        amount,
+        category,
+        transaction_type,
+        transaction_id
+   )
 
 #menu
-menu = "1. Add Transaction \n" \
+menu ="1. Add Transaction \n" \
     "2. Show Transactions \n" \
     "3. Financial Summary \n" \
-    "4. Exit \n"
+    "4. Delete Transaction \n" \
+    "5. Update Transaction \n" \
+    "6. Exit \n"
 
 
 while True:
@@ -52,7 +36,11 @@ while True:
 
     if choice == "1":
         transaction = create_transaction_from_input()
-        service.add_transaction(transaction)
+        try:
+            new_id = service.add_transaction(transaction)
+            print(f"Transaction added successfully! ID: {new_id}")
+        except Exception as e:
+            print(f"Error adding transaction: {e}")
 
     elif choice == "2":
         transactions = service.get_transactions()
@@ -69,6 +57,26 @@ while True:
         print(f"Balance: ${summary['balance']}")
 
     elif choice == "4":
+        transaction_id = get_positive_int("Enter transaction ID to delete: ")
+        
+        try:
+            service.delete_transaction(transaction_id)
+            print("Transaction deleted successfully.")
+        except TransactionNotFoundError:
+            print("Transaction not found.")
+
+    elif choice == "5":
+        transaction_id = get_positive_int("Enter transaction ID to update: ")
+
+        transaction = create_transaction_from_input(transaction_id)
+
+        try:
+            service.update_transaction(transaction)
+            print("Transaction updated successfully.")
+        except TransactionNotFoundError:
+            print("Transaction not found.")
+
+    elif choice == "6":
         break
     else:
         print("Invalid choice! Try again!")

@@ -5,9 +5,9 @@ class FinanceService:
     def __init__(self, repository : TransactionRepository):
         self.repository = repository
 
-    def add_transaction(self, transaction: Transaction) -> None:
-        self.repository.add(transaction)
-    
+    def add_transaction(self, transaction: Transaction) -> int:
+        return self.repository.add(transaction)
+
     def get_summary(self) -> dict[str, float]:
         transactions = self.repository.get_all()
         total_income = sum(
@@ -27,5 +27,11 @@ class FinanceService:
         }
     def get_transactions(self) -> list[Transaction]:
         return self.repository.get_all()
+    
+    def delete_transaction(self, transaction_id: int) -> None:
+        self.repository.delete(transaction_id)
+
+    def update_transaction(self, transaction: Transaction) -> None:
+        self.repository.update(transaction)
 
         
