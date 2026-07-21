@@ -1,4 +1,4 @@
-from connections import get_connection
+from .connections import get_connection
 
 connection = None
 

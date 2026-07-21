@@ -51,8 +51,10 @@ class PostgresTransactionRepository(TransactionRepository):
     
             with connection.cursor() as cursor:
                 cursor.execute(
-                            
-                            "SELECT * FROM transactions"
+                                """
+                                SELECT id, amount, category, transaction_type
+                                FROM transactions
+                                """
                             )
     
                 rows = cursor.fetchall()
@@ -60,7 +62,7 @@ class PostgresTransactionRepository(TransactionRepository):
                 transactions = []
 
                 for row in rows:
-                    transaction_id, amount, category, transaction_type, _ = row
+                    transaction_id, amount, category, transaction_type = row
                     
                     
                     
