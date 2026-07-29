@@ -1,15 +1,17 @@
 from models import TransactionType
-def get_positive_float(prompt: str) -> float:
+from decimal import Decimal, InvalidOperation
+
+def get_positive_decimal(prompt: str) -> decimal:
     while True:
         try:
-            value = float(input(prompt))
+            value = Decimal(input(prompt).strip())
 
             if value <= 0:
                 print("Amount must be greater than zero.")
             else:
                 return value
             
-        except ValueError:
+        except InvalidOperation:
             print("Invalid input. Please enter a valid number.")
 
 def get_category(prompt: str) -> str:

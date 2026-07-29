@@ -1,4 +1,5 @@
 from enum import Enum
+from decimal import Decimal
 
 class TransactionType(Enum):
     INCOME = "income"
@@ -7,7 +8,7 @@ class TransactionType(Enum):
 class Transaction:
     def __init__(
         self,
-        amount: float,
+        amount: Decimal,
         category: str,
         transaction_type: TransactionType,
         transaction_id: int | None = None
@@ -28,7 +29,7 @@ class Transaction:
         
         return (
             f"ID: {self.transaction_id} | " 
-            f"${self.amount} | "
+            f"${self.amount:2f} | "
             f"{self.category} | "
             f"{self.transaction_type.value}"
         )

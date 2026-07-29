@@ -1,4 +1,4 @@
-from utils.input_helpers import get_category, get_positive_float, get_positive_int, get_transaction_type
+from utils.input_helpers import get_category, get_positive_decimal, get_positive_int, get_transaction_type
 from utils.exceptions import TransactionNotFoundError
 from models import Transaction 
 
@@ -19,7 +19,7 @@ def confirm_action(message):
 
 def create_transaction_from_input(transaction_id=None):
 
-    amount = get_positive_float("Enter amount: ")
+    amount = get_positive_decimal("Enter amount: ")
     category = get_category("Enter category: ")
     transaction_type = get_transaction_type("Enter type (income/expense): ")
 
