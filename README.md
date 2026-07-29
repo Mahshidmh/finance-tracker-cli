@@ -129,7 +129,7 @@ DB_PORT=5432
 On the first application launch, the required `transactions` table will be created automatically if it does not already exist.
 
 
-##Running Tests
+## Running Tests
 
 Run:
 
