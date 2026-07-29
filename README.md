@@ -2,7 +2,10 @@
 
 A command-line personal finance tracker built with Python and PostgreSQL.
 
-This project demonstrates a structured backend application using separation of concerns, repository pattern, database integration, automated testing, and Linux development workflow.
+This project demonstrates a structured backend application using separation of concerns, repository pattern, database integration and automated testing.
+
+On first launch, the application automatically creates the required transactions table if it does not already exist.
+
 
 ## Features
 
@@ -14,18 +17,15 @@ This project demonstrates a structured backend application using separation of c
 - PostgreSQL database persistence
 - Automated testing with pytest
 
+
 ## Architecture
 
 The application follows a layered architecture:
 
-
 CLI
-|
-Service Layer
-|
-Repository Layer
-|
-PostgreSQL Database
+ └── Service Layer
+      └── Repository Layer
+           └── PostgreSQL
 
 
 ### Layers
@@ -42,86 +42,119 @@ PostgreSQL Database
 **Models**
 - Defines application entities and data structures
 
+
 ## Technologies
 
-- Python 3.14
+- Python 3.10+
 - PostgreSQL
 - psycopg2
 - pytest
 - python-dotenv
 - Linux / WSL
 
+
 ## Project Structure
 
-
 finance_tracker/
-│
-├── main.py
-├── cli/
-├── database/
-├── models/
-├── repositories/
-├── services/
-├── tests/
-├── utils/
-├── requirements.txt
-└── .env
+├── cli/            # Command-line interface
+├── database/       # Database initialization and connections
+├── models/         # Domain models
+├── repositories/   # Data access layer
+├── services/       # Business logic
+├── tests/          # Automated tests
+├── utils/          # Input helpers and custom exceptions
+└── main.py         # Application entry point
 
+## Prerequisites
+
+Before running the project, make sure you have:
+
+- Python 3.10 or later
+- PostgreSQL installed and running
+- Git
 
 ## Installation
 
-Clone the repository:
+1. Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Mahshidmh/finance_tracker.git
 cd finance_tracker
+```
 
-Create a virtual environment:
+2. Create a virtual environment:
 
+```bash
 python3 -m venv .venv
+```
 
-Activate the virtual environment:
+3. Activate the virtual environment:
 
-Linux:
-
+Linux/macOS:
+```bash
 source .venv/bin/activate
+```
 
-Install dependencies:
+Windows Powershell:
 
+```bash
+.venv\Scripts\Activate.ps1
+```
+
+4. Install dependencies:
+
+```bash
 pip install -r requirements.txt
-Database Setup
+```
 
-Create PostgreSQL database:
 
+## Database Setup
+
+Create a PostgreSQL database:
+
+```sql
 CREATE DATABASE finance_tracker;
+```
 
-Create a .env file in the project root:
+Create a `.env` file in the project root:
 
+```env
 DB_NAME=finance_tracker
 DB_USER=postgres
 DB_PASSWORD=your_password
 DB_HOST=localhost
 DB_PORT=5432
-Running Tests
+```
+
+On the first application launch, the required `transactions` table will be created automatically if it does not already exist.
+
+
+##Running Tests
 
 Run:
 
+```bash
 pytest
+```
 
 Expected result:
 
-7 passed
-Running Application
+passed
+
+##Running Application
+
+On first launch, the application automatically creates the required database table if it does not already exist.
 
 Start the CLI application:
 
+```bash
 python main.py
-Future Improvements
+```
 
-Possible future improvements:
+##Future Improvements
 
-SQLAlchemy integration
-Better command-line argument handling
-Data export/import functionality
-Logging system
-FastAPI web API version
+- SQLAlchemy integration
+- Better command-line argument handling
+- Data export/import functionality
+- Logging system
+- FastAPI web API version
