@@ -141,7 +141,7 @@ Expected result:
 
 passed
 
-##Running Application
+## Running Application
 
 On first launch, the application automatically creates the required database table if it does not already exist.
 
@@ -151,7 +151,7 @@ Start the CLI application:
 python main.py
 ```
 
-##Future Improvements
+## Future Improvements
 
 - SQLAlchemy integration
 - Better command-line argument handling
